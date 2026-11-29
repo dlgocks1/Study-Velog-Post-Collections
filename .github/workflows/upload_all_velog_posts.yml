@@ -10,7 +10,7 @@ jobs:
     steps:
     #  리포지토리 체크아웃
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
 
     # Git Config 설정
     - name: Set up Git
@@ -25,11 +25,11 @@ jobs:
       run: |
         git pull --rebase origin main
 
-    # Python 3.9 설정
-    - name: Set up Python 3.9
-      uses: actions/setup-python@v2
+    # Python 3.12 설정
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.9'
+        python-version: '3.12'
 
     # 필요한 Python 의존성 설치
     - name: Install dependencies
