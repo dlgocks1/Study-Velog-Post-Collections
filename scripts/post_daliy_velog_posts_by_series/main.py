@@ -30,6 +30,11 @@ for post in recent_posts:
     filtered_posts.append(post) # TODO 필터 필요없으면 지우기
 
 for today_post in filtered_posts:
+    # 시리즈가 없는 글은 건너뛴다 (전체 업로드 스크립트와 동일한 동작)
+    if not today_post.get('series'):
+        print(f"No series: {today_post['title']}. Skipping...")
+        continue
+
     posts_dir = os.path.join(repo_path, today_post['series']['name'])
     if not os.path.exists(posts_dir):
         os.makedirs(posts_dir)
