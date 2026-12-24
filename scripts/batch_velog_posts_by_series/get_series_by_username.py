@@ -6,4 +6,4 @@ def send_graphql_query(query, name):
         "username": name
     }
     response = execute_graphql_query(query=query, variables=get_series_variables)
-    return response['data']['user']['series_list']
+    return response['data']['seriesList']

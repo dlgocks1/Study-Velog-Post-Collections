@@ -1,9 +1,9 @@
 headers = {'Content-Type': 'application/json'}
-velog_url = "https://v2.velog.io/graphql"
+velog_url = "https://v3.velog.io/graphql"
 
 get_posts_query = """
 query Posts($cursor: ID, $username: String, $limit: Int) {
-  posts(cursor: $cursor, username: $username, limit: $limit) {
+  posts(input: {cursor: $cursor, username: $username, limit: $limit}) {
     id
     title
     body
@@ -16,19 +16,9 @@ query Posts($cursor: ID, $username: String, $limit: Int) {
 
 get_series_query = '''
     query UserSeriesList($username: String!) {
-      user(username: $username) {
+      seriesList(input: {username: $username}) {
         id
-        series_list {
-          id
-          name
-          description
-          url_slug
-          thumbnail
-          updated_at
-          posts_count
-          __typename
-        }
-        __typename
+        name
       }
     }
 '''
