@@ -2,8 +2,7 @@ name: Upload daily velog posts
 
 on:
   workflow_dispatch:  # 수동 실행 트리거
-  schedule:
-    - cron: '0 17 * * *'  # 매일 UTC 오후 5시 (KST 새벽 2시)
+  # velog가 GitHub Actions 요청을 CHALLENGE_REQUIRED로 거부해 스케줄을 껐다
 
 jobs:
   upload_daily_velog_posts:
