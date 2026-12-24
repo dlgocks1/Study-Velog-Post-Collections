@@ -38,8 +38,10 @@ for series in series_list:
         with open(file_path, 'w', encoding='utf-8') as file:
             file.write(post['body'])
 
-            commit_message = f"[UPDATE] {post['title']}"
-            repo.git.add(file_path)
-            repo.git.commit('-m', commit_message)
+        # 파일을 닫은 뒤 커밋해야 본문이 빈 채로 커밋되지 않는다
+        repo.git.add(file_path)
+        if not repo.git.diff('--cached', '--name-only'):
+            continue
+        repo.git.commit('-m', f"[UPDATE] {post['title']}")
 
 repo.git.push()
